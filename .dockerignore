@@ -1,0 +1,16 @@
+.git
+.github
+.venv
+.codex_work
+node_modules
+build
+coverage
+quickdesk-backend/__pycache__
+quickdesk-backend/.pytest_cache
+.env
+.env.*
+quickdesk-backend/.env
+*.docx
+*.pdf
+*.png
+*.log
