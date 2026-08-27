@@ -7,13 +7,82 @@
 
 # testing
 /coverage
+.pytest_cache/
+__pycache__/
+*.py[cod]
 
 # production
 /build
 
+# local tooling and environments
+/.venv/
+venv/
+/.codex_work/
+
+# local academic report, evidence, and document-generation artefacts
+/*.docx
+/*.pdf
+/*.zip
+/~$*
+/.appendix_*/
+/.diagnose_*
+/.doc_qa_*/
+/.docx_inspect/
+/.final_secret_check/
+/.logsheet_*/
+/.qa_*/
+/qa_*/
+/Completed Log Sheets/
+/QuickDesk Diagrams/
+/original_declaration_pages/
+/report-assets/
+/signed_log_pages/
+/signed_log_pdfs/
+/submission_log_pdfs/
+/submission_source_pdfs/
+/submission_sources/
+/SURVEY_AND_USABILITY_GUIDE.md
+
+# one-off local thesis/report assembly helpers
+/append_log_sheet_images.py
+/assemble_complete_thesis.ps1
+/audit_*thesis.py
+/build_*thesis.py
+/build_*appendix*.ps1
+/build_quickdesk_log_sheets.py
+/diagnose_appendix_package.ps1
+/export_*thesis*.ps1
+/export_*logs*.ps1
+/export_*sources*.ps1
+/export_original_declaration.ps1
+/export_submission_ready_pdf.ps1
+/finalize_appendix_with_word.ps1
+/fix_appendix_numbering_and_toc.ps1
+/generate_*diagram*.py
+/generate_er_and_wireframes.py
+/inject_appendix_xml_fix.ps1
+/insert_uml_diagrams.py
+/inspect_submission_docs.py
+/inspect_thesis_structure.py
+/prepare_complete_thesis.py
+/refresh_*report*.ps1
+/refresh_*thesis*.ps1
+/render_*qa.py
+/render_*pages.py
+/render_log_sheets_word.ps1
+/replace_class_diagram.py
+/revise_frontend_ui_test_report.py
+/saveas_complete_thesis_pdf.ps1
+/update_*report.py
+/verify_toc_coverage.py
+
 # misc
 .DS_Store
 .env.local
+.env
+.env.*
+!.env.example
+!.env.docker.example
 .env.development.local
 .env.test.local
 .env.production.local
