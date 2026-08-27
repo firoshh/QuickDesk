@@ -1,0 +1,10 @@
+fastapi>=0.139,<0.140
+uvicorn[standard]>=0.51,<0.52
+pymongo>=4.17,<5
+PyJWT>=2.13,<3
+requests>=2.34,<3
+pydantic>=2.13,<3
+python-dotenv>=1.2,<2
+pytest>=9.1,<10
+httpx2>=2.12,<3
+mongomock>=4.3,<5
