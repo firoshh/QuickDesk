@@ -22,7 +22,7 @@ The browser never receives the MongoDB URI, JWT signing key, or AI-provider key.
 - Asset inventory and operational reporting views
 - Daily, weekly, monthly, yearly, and custom issue reports with a complete printable ticket ledger
 - Installable phone PWA for requesters whose computer is unavailable
-- Optional signed email-to-ticket intake with SMTP status and agent-reply notifications
+- Optional shared-secret-authenticated email-to-ticket intake with SMTP status and agent-reply notifications
 - Offline demo data for presentations and assessment sessions
 
 ## Local setup
@@ -109,9 +109,9 @@ POST /api/integrations/email/inbound
 X-QuickDesk-Email-Secret: <your long random secret>
 ```
 
-The relay payload contains `senderEmail`, `senderName`, `subject`, `plainText`, and a unique `messageId`. The complete path is: requester sends mail to the support mailbox → the mailbox provider or relay converts it to JSON → the relay adds the secret header and calls QuickDesk → QuickDesk validates the signature and active sender → duplicate message IDs are ignored → the normal AI triage, SLA, sequential `Ticket #` reference, MongoDB record, audit event and in-app notification are created → SMTP sends an acknowledgement when configured. The new item appears in the administrator queue with `source: email`.
+The relay payload contains `senderEmail`, `senderName`, `subject`, `plainText`, and a unique `messageId`. The complete path is: requester sends mail to the support mailbox → the mailbox provider or relay converts it to JSON → the relay adds the secret header and calls QuickDesk → QuickDesk validates the shared secret and active sender → duplicate message IDs are ignored → the normal AI triage, SLA, sequential `Ticket #` reference, MongoDB record, audit event and in-app notification are created → SMTP sends an acknowledgement when configured. The new item appears in the administrator queue with `source: email`. This header authenticates the relay; it is not a cryptographic signature of each email message. Use HTTPS for deployed intake.
 
-QuickDesk deliberately does not read a personal Gmail or Outlook inbox directly. Connect a dedicated support mailbox through Microsoft 365/Power Automate, Google Apps Script, SendGrid Inbound Parse, Mailgun Routes, or another trusted relay. Set `INBOUND_EMAIL_SECRET` only in the backend and relay environments; never put it in the frontend. The endpoint also rejects malformed addresses, unknown or disabled users, oversized fields, unexpected fields and unsigned requests.
+QuickDesk deliberately does not read a personal Gmail or Outlook inbox directly. Connect a dedicated support mailbox through Microsoft 365/Power Automate, Google Apps Script, SendGrid Inbound Parse, Mailgun Routes, or another trusted relay. Set `INBOUND_EMAIL_SECRET` only in the backend and relay environments; never put it in the frontend. The endpoint also rejects malformed addresses, unknown or disabled users, oversized fields, unexpected fields and requests without a valid shared secret.
 
 To send acknowledgement, public agent-reply, and ticket-status emails, set the optional `SMTP_*` variables shown in `quickdesk-backend/.env.example`. If SMTP is unavailable, ticket updates still complete and the failure is logged without exposing credentials. A real deployment should use a verified domain and a provider such as Microsoft 365, Google Workspace with an app-specific credential, SendGrid, or Mailgun.
 
@@ -174,7 +174,7 @@ The current regression baseline is **160 automated tests**: 131 backend tests an
 ## Security notes
 
 - Tokens are sent in the `Authorization: Bearer` header, not in URLs.
-- Administrator endpoints enforce the role stored in the signed token.
+- Protected endpoints verify the token and recheck the current account and role; administrator endpoints do not trust a client-supplied role.
 - Database passwords are upgraded to PBKDF2 hashes when a legacy account signs in.
 - CORS origins are configurable and restricted to local development by default.
 - AI requests are proxied by the backend so provider credentials do not enter the browser bundle.
@@ -184,4 +184,8 @@ If a real database password or AI key was ever committed or shared in an earlier
 
 ## Current limitations
 
-This is a hardened academic prototype, not a claim of production certification. Attachments are represented by filenames, demo-mode data is intentionally not persistent, password-reset delivery is not implemented, PWA installation requires an HTTPS deployment, and email intake/replies require a real mailbox relay plus SMTP configuration. Load testing, independent penetration testing, backup/restore drills, monitoring, privacy approval, and real-user usability evidence remain deployment/assessment activities rather than fabricated claims.
+This is a hardened academic prototype, not a claim of production certification. New ticket attachments and asset images store file content and use protected download routes; old filename-only records cannot recover missing file bytes. Production file handling still needs malware scanning and a scalable storage strategy. Demo-mode data is intentionally not persistent, password-reset delivery is not implemented, PWA installation requires an HTTPS deployment, and email intake/replies require a real mailbox relay plus SMTP configuration. Load testing, independent penetration testing, backup/restore drills, monitoring, privacy approval, and real-user usability evidence remain deployment/assessment activities rather than fabricated claims.
+
+## Repository contents
+
+This repository contains the runnable application, tests, dependency manifests, safe environment examples, startup scripts, and Docker/GitHub Actions configuration. Thesis documents, signed forms, presentation files, evidence screenshots, document-generation helpers, local caches, installed dependencies, and real environment files are intentionally excluded. The application icon in `public/` is retained because the web app and PWA use it.

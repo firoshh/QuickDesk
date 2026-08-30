@@ -2,6 +2,12 @@
 .github
 .venv
 .codex_work
+.presentation_build_*
+.github_upload_audit
+Presentation
+report-assets
+QuickDesk Diagrams
+Completed Log Sheets
 node_modules
 build
 coverage

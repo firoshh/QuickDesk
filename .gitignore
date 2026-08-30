@@ -42,6 +42,10 @@ venv/
 /submission_source_pdfs/
 /submission_sources/
 /SURVEY_AND_USABILITY_GUIDE.md
+/Presentation/
+/.presentation_build_*/
+/.github_upload_audit/
+/.candidate_declaration_preview.png
 
 # one-off local thesis/report assembly helpers
 /append_log_sheet_images.py
@@ -75,6 +79,15 @@ venv/
 /saveas_complete_thesis_pdf.ps1
 /update_*report.py
 /verify_toc_coverage.py
+/add_technical_tests_to_report.py
+/audit_editable_bw_submission.py
+/audit_submission_ready_complete.py
+/export_candidate_signed_qa.ps1
+/fill_candidate_declaration.py
+/generate_technical_test_evidence.py
+/inspect_chapter7.py
+/make_editable_bw_diagrams_and_update_thesis.py
+/refresh_signed_complete_tests.ps1
 
 # misc
 .DS_Store
